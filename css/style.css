@@ -844,6 +844,11 @@ section {
   color: var(--mist);
   font-size: 0.9rem;
 }
+.footer__address {
+   margin-top: var(--sp-1);
+   color: var(--light-sage);
+   font-size: 0.8rem;
+}
 .footer__links {
   margin-top: var(--sp-3);
   display: flex;
