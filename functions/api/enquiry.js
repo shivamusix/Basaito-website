@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env }) {
   const wantsJson = (request.headers.get('accept') || '').includes('application/json');
   const fail = (status, message) => wantsJson
     ? Response.json({ ok: false, message }, { status })
-    : new Response(`${message}\n\nPlease go back and try again, or email hello@basaito.com.`, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    : new Response(`${message}\n\nPlease go back and try again, or message us on WhatsApp: https://wa.me/919717788984`, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const done = () => wantsJson
     ? Response.json({ ok: true })
     : Response.redirect(new URL('/thank-you', request.url).href, 303);

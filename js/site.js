@@ -115,9 +115,21 @@
         })
         .catch(function (err) {
           button.disabled = false;
-          // Only messages the server wrote for visitors are shown as they are.
-          status.textContent = /^(Please|We) /.test(err.message) ? err.message
-            : 'Your message was not sent, and what you typed is still here. Please try again, or use the email or WhatsApp link on this page.';
+          // Only messages the server wrote about the visitor's own input are shown as they are.
+          if (/^Please /.test(err.message)) { status.textContent = err.message; return; }
+          // Sending failed: offer the same details as a ready WhatsApp message, so the enquiry is not lost.
+          var get = function (n) { return form.elements[n].value.trim(); };
+          var needs = [].filter.call(form.querySelectorAll('[name="services"]:checked'), Boolean).map(function (i) { return i.value; }).join(', ');
+          var text = ['Hello Basaito, I would like a growth audit.', 'Name: ' + get('name'), 'Email: ' + get('email'), 'Company: ' + get('company'),
+            get('website') && 'Website: ' + get('website'), needs && 'Needs: ' + needs,
+            'Monthly ad budget: ' + budget.options[budget.selectedIndex].textContent, get('message')].filter(Boolean).join('\n');
+          var link = document.createElement('a');
+          link.href = form.dataset.whatsapp + '?text=' + encodeURIComponent(text);
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'Send it on WhatsApp instead';
+          status.textContent = 'Your message was not sent, and what you typed is still here. ';
+          status.append(link, '.');
         });
     });
   }

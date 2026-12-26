@@ -33,7 +33,7 @@ const contact = {
         <a href="${site.whatsapp}" target="_blank" rel="noopener" data-track="whatsapp_click">Message us on WhatsApp</a></p>
       </div>
     </div>
-    <form class="enquiry" id="enquiry" method="post" action="/api/enquiry">
+    <form class="enquiry" id="enquiry" method="post" action="/api/enquiry" data-whatsapp="${site.whatsapp}">
       <label for="name">Your name<input id="name" name="name" autocomplete="name" required maxlength="100"></label>
       <label for="email">Work email<input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
       <label for="company">Brand or company<input id="company" name="company" autocomplete="organization" required maxlength="150"></label>
