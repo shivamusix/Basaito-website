@@ -1,4 +1,9 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { site, services } from './config.mjs';
+
+// Browsers keep the styles and script for hours, so a change to either file changes its address.
+const asset = (path) => `${path}?v=${createHash('sha256').update(readFileSync(new URL(`..${path}`, import.meta.url))).digest('hex').slice(0, 8)}`;
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -87,7 +92,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="${asset('/css/site.css')}">
 <script type="application/ld+json">${graph}</script>
 </head>
 <body>
@@ -139,7 +144,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
     </div>
   </div>
 </footer>
-<script src="/js/site.js" defer></script>
+<script src="${asset('/js/site.js')}" defer></script>
 </body>
 </html>
 `;
