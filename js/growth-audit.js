@@ -5,7 +5,7 @@
      CONFIG — fill these in before launch.
      =================================================================== */
   // Calendly booking link. While this is '#', the audit buttons open /contact.
-  var BOOKING_URL = '#';
+  var BOOKING_URL = 'https://calendly.com/basaito/growth-audit';
 
   /* ===================================================================
      Tracking helper — fires GA4 / Meta Pixel events if those scripts
