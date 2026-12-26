@@ -28,10 +28,9 @@
     });
   }
 
-  // The Loop: pointing at a step lights up its arc
+  // The Loop: pointing at a step lights up its circle
   document.querySelectorAll('[data-loop]').forEach(function (box) {
     function show(key) {
-      box.classList.toggle('picking', !!key);
       box.querySelectorAll('[data-step], [data-arc]').forEach(function (el) {
         el.classList.toggle('on', !!key && (el.dataset.step || el.dataset.arc) === key);
       });

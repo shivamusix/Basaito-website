@@ -22,7 +22,7 @@ const service = (slug, p) => {
   </div>
 </section>
 ${p.body}
-<section class="band forest slim">
+<section class="band slim">
   <div class="wrap split">
     <h2>What AI does for you here</h2>
     <p class="lead">${p.ai}</p>
