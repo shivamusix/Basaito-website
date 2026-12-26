@@ -1,0 +1,124 @@
+(function () {
+  'use strict';
+
+  // Sends an event to GA4 or Meta if they are installed. Does nothing otherwise.
+  function track(name, params) {
+    try {
+      if (window.gtag) window.gtag('event', name, params || {});
+      if (window.fbq) window.fbq('trackCustom', name, params || {});
+    } catch (e) { /* tracking must never break the page */ }
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-track]');
+    if (el) track(el.dataset.track, { location: el.dataset.where || location.pathname });
+  });
+
+  // Small-screen menu
+  var burger = document.querySelector('.burger');
+  var drawer = document.getElementById('drawer');
+  function setMenu(open) {
+    drawer.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.textContent = open ? 'Close' : 'Menu';
+  }
+  if (burger && drawer) {
+    burger.addEventListener('click', function () { setMenu(drawer.hidden); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); burger.focus(); }
+    });
+  }
+
+  // The Loop: pointing at a step lights up its arc
+  document.querySelectorAll('[data-loop]').forEach(function (box) {
+    function show(key) {
+      box.classList.toggle('picking', !!key);
+      box.querySelectorAll('[data-step], [data-arc]').forEach(function (el) {
+        el.classList.toggle('on', !!key && (el.dataset.step || el.dataset.arc) === key);
+      });
+    }
+    box.addEventListener('pointerover', function (e) {
+      var el = e.target.closest('[data-step], [data-arc]');
+      show(el ? el.dataset.step || el.dataset.arc : null);
+    });
+    box.addEventListener('pointerleave', function () { show(null); });
+  });
+
+  // Dollars or rupees on the budget table
+  document.querySelectorAll('.levels').forEach(function (box) {
+    box.querySelectorAll('[data-set]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        box.dataset.currency = btn.dataset.set;
+        box.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      });
+    });
+  });
+
+  // Calculators
+  var sums = {
+    margin: function (v) {
+      var left = v.order - v.cost;
+      var cpa = left - v.profit;
+      return {
+        cpa: cpa > 0 ? cpa : null,
+        target: cpa > 0 ? v.order / cpa : null,
+        even: left > 0 ? v.order / left : null
+      };
+    },
+    cro: function (v) {
+      var orders = v.visits * (v.newrate - v.rate) / 100;
+      return { orders: Math.round(orders), sales: Math.round(orders * v.value) };
+    }
+  };
+  document.querySelectorAll('[data-calc]').forEach(function (form) {
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('input', function () {
+      var v = {}, ok = true;
+      form.querySelectorAll('input').forEach(function (i) {
+        v[i.id] = i.valueAsNumber;
+        if (!(v[i.id] >= 0)) ok = false;
+      });
+      var out = ok ? sums[form.dataset.calc](v) : {};
+      form.querySelectorAll('[data-out]').forEach(function (el) {
+        var n = out[el.dataset.out];
+        el.textContent = Number.isFinite(n) ? n.toLocaleString('en', { maximumFractionDigits: 2 }) : 'Not possible';
+        if (!ok) el.textContent = '–';
+      });
+    });
+  });
+
+  // Enquiry form
+  var form = document.getElementById('enquiry');
+  if (form) {
+    var budget = form.elements.budget;
+    var showCurrency = function () {
+      var labels = JSON.parse(budget.dataset[form.elements.currency.value]);
+      labels.forEach(function (text, i) { budget.options[i + 1].textContent = text; });
+    };
+    form.querySelectorAll('[name="currency"]').forEach(function (r) { r.addEventListener('change', showCurrency); });
+    showCurrency();
+
+    var status = form.querySelector('.status');
+    var button = form.querySelector('[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.textContent = '';
+      button.disabled = true;
+      fetch(form.action, { method: 'POST', headers: { accept: 'application/json' }, body: new FormData(form) })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || !data.ok) throw new Error(res.status === 400 ? data.message : '');
+          });
+        })
+        .then(function () {
+          track('enquiry_sent', { level: budget.value });
+          location.href = '/thank-you';
+        })
+        .catch(function (err) {
+          button.disabled = false;
+          // Only messages the server wrote for visitors are shown as they are.
+          status.textContent = /^(Please|We) /.test(err.message) ? err.message
+            : 'Your message was not sent, and what you typed is still here. Please try again, or use the email or WhatsApp link on this page.';
+        });
+    });
+  }
+}());
