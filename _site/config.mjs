@@ -9,7 +9,7 @@ export const site = {
   instagram: 'https://www.instagram.com/basaito.co',
   address: '3rd Floor, Tower A, Eleven Bay, Support Area, Medanta The Medicity, Sector 38, Gurugram, Haryana, 122001',
   // Calendly link for the growth audit. While this is empty, /contact shows the form only.
-  bookingUrl: '',
+  bookingUrl: 'https://calendly.com/basaito/growth-audit',
   legalUpdated: '26 December 2026',
 };
 
