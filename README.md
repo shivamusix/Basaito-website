@@ -20,13 +20,11 @@ It has no dependencies. It writes the `.html` files in the root and `services/`,
 
 ## Enquiry form
 
-`/contact` posts to `functions/api/enquiry.js`, which emails the enquiry through Cloudflare Email Service. The settings it needs are listed at the top of that file. Until they are set, the form tells visitors their message was not sent and points them to email and WhatsApp.
+`/contact` posts to `functions/api/enquiry.js`, which emails the enquiry through Cloudflare Email Service. Sending is done by the Worker `basaito-enquiry-mail` (source: `_site/enquiry-mail-worker.js`), bound to the Pages project as `ENQUIRY_MAIL`. Emails go from website@forms.basaito.com to contact@basaito.com. If sending fails, the form offers the visitor a ready WhatsApp message.
 
 ## Before launch
 
 - Add the booking link to `_site/config.mjs` and `js/growth-audit.js`
-- Create the contact@basaito.com mailbox
-- Add the form settings in Cloudflare and send a test enquiry
 - Have the privacy policy and website terms checked by a lawyer
 - Update the privacy policy before switching on analytics or ad tracking
 

@@ -13,6 +13,7 @@ export default {
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
+      <p class="kicker">Drive. Convert. Scale.</p>
       <h1>Marketing that turns attention into revenue</h1>
       <p class="lead">We bring in the right customers, fix what happens after the click, and put more money only behind what is proven. One team, from the first ad to the final sale.</p>
       <div class="actions">
@@ -21,11 +22,11 @@ export default {
       </div>
       <p class="note">Free, 30 minutes. You leave with the three changes we would make first.</p>
     </div>
-    <div class="hero-loop">${loop({ id: 'hero', center: ['One number:', 'the sale'], moving: true })}</div>
+    <div class="hero-loop">${loop()}</div>
   </div>
 </section>
 
-<section class="band forest">
+<section class="band white">
   <div class="wrap">
     <h2 class="wide">Every report looks good. So where did the profit go?</h2>
     <div class="reports">
@@ -56,7 +57,7 @@ ${rest.map((s) => `        <a href="/services/${s.slug}"><h3>${esc(s.name)}</h3>
 
 <section class="band white">
   <div class="wrap loop-section" data-loop>
-    <div class="loop-art">${loop({ id: 'home' })}</div>
+    <div class="loop-art">${loop()}</div>
     <div>
       <h2>The Basaito Loop</h2>
       <p class="lead">Growth breaks when channels work alone. The Loop connects them, so every result feeds the next decision.</p>

@@ -27,7 +27,7 @@ const howWeWork = {
 </section>
 <section class="band forest">
   <div class="wrap loop-section" data-loop>
-    <div class="loop-art">${loop({ id: 'how' })}</div>
+    <div class="loop-art">${loop()}</div>
     <div>
       <h2>The question we ask at each turn of the Loop</h2>
       <div class="steps">
