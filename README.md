@@ -1,31 +1,33 @@
 # Basaito website
 
-Static site, no build step. Deployed via Cloudflare Pages, connected to this repo.
+Static site on Cloudflare Pages (project `basaito-website`). Pages serves the repository root as it is, with no build command. A push to `main` goes live on basaito.com. A push to any other branch creates a public preview.
 
-## File structure
+## Main site
+
+Page text lives in `_site/pages/`. Shared facts (email, phone, booking link, services, budget levels) live in `_site/config.mjs`, and the header, footer and Loop graphic in `_site/layout.mjs`.
+
+After any change, run this and commit the result:
 
 ```
-index.html         All page content, in the 9 sections described in the dev brief
-css/style.css       Design system (colors, type, spacing) + all component/layout styles
-js/main.js          Nav, mobile menu, scroll reveal, active-link highlighting, FAQ accordion, tracking
-assets/             Favicon, OG share image, (add photos/logo here)
-robots.txt
-sitemap.xml
+node _site/build.mjs
 ```
 
-## Editing copy
+It has no dependencies. It writes the `.html` files in the root and `services/`, plus `sitemap.xml`. **Do not edit those files by hand**, because the next build overwrites them. `css/site.css` and `js/site.js` are edited directly.
 
-Open `index.html` and edit the text directly inside each `<section>` — they're ordered and commented to match the developer brief (Hero, Channel strip, The problem, Services, The Basaito Loop, How we work, Founder + track record, FAQ, Final CTA). There's no CMS; every edit is a direct HTML edit.
+## /growth-audit
 
-## Still to plug in before launch
+`growth-audit.html`, `css/growth-audit.css` and `js/growth-audit.js` are the original one-page site, kept as a landing page. They are edited by hand and hidden from search. The booking link is `BOOKING_URL` at the top of the script.
 
-- **Booking link** — set `BOOKING_URL` at the top of `js/main.js` to the real Cal.com / Calendly link. Until then, audit buttons don't navigate anywhere (they still fire tracking).
-- **Tracking IDs** — GA4, Meta Pixel and LinkedIn Insight Tag snippets are in `index.html` `<head>`, commented out. Fill in the real IDs and remove the surrounding `<!-- -->`.
-- **Logo** — currently a text wordmark ("Basaito."). Drop an SVG into `assets/` and swap it into the `.nav__logo` and `.footer__logo` markup if a real logo is provided.
-- **Founder photo** — `.about__photo` currently shows a placeholder initial. Replace with `<img src="assets/shivam.jpg" alt="Shivam, founder of Basaito" loading="lazy">`.
-- **Instagram handle** — footer link currently points to `#`.
-- **Social share image** — `assets/og-image.png` is a generated placeholder in the brand colors; swap for a designed one if wanted.
+## Enquiry form
 
-## Deploying
+`/contact` posts to `functions/api/enquiry.js`, which emails the enquiry through Cloudflare Email Service. The settings it needs are listed at the top of that file. Until they are set, the form tells visitors their message was not sent and points them to email and WhatsApp.
 
-Cloudflare Pages project `basaito-website` builds straight from this repo with no build command (output directory = root). Push to `main` to publish to `basaito.com`; any other branch gets its own preview URL at `<branch>.basaito-website.pages.dev`.
+## Before launch
+
+- Add the booking link to `_site/config.mjs` and `js/growth-audit.js`
+- Create the hello@basaito.com mailbox
+- Add the form settings in Cloudflare and send a test enquiry
+- Have the privacy policy and website terms checked by a lawyer
+- Update the privacy policy before switching on analytics or ad tracking
+
+Fonts are self-hosted under the SIL Open Font License (`fonts/LICENSE-*.txt`).

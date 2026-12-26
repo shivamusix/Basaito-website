@@ -4,7 +4,7 @@
   /* ===================================================================
      CONFIG — fill these in before launch.
      =================================================================== */
-  // TODO: replace with the real Cal.com / Calendly booking link.
+  // Calendly booking link. While this is '#', the audit buttons open /contact.
   var BOOKING_URL = '#';
 
   /* ===================================================================
@@ -41,13 +41,9 @@
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener');
     }
-    btn.addEventListener('click', function (e) {
+    btn.addEventListener('click', function () {
       var location = btn.getAttribute('data-audit-location') || 'unknown';
       track('audit_click', { location: location });
-      if (!BOOKING_URL || BOOKING_URL === '#') {
-        // Booking link isn't set up yet — don't send visitors to a dead "#".
-        e.preventDefault();
-      }
     });
   });
 
