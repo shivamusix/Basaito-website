@@ -25,7 +25,7 @@ It has no dependencies. It writes the `.html` files in the root and `services/`,
 ## Before launch
 
 - Add the booking link to `_site/config.mjs` and `js/growth-audit.js`
-- Create the hello@basaito.com mailbox
+- Create the contact@basaito.com mailbox
 - Add the form settings in Cloudflare and send a test enquiry
 - Have the privacy policy and website terms checked by a lawyer
 - Update the privacy policy before switching on analytics or ad tracking

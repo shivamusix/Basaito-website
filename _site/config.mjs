@@ -1,7 +1,7 @@
 // Facts used on more than one page. Change them here, then run: node _site/build.mjs
 export const site = {
   url: 'https://basaito.com',
-  email: 'hello@basaito.com',
+  email: 'contact@basaito.com',
   phone: '+91 97177 88984',
   phoneHref: '+919717788984',
   whatsapp: 'https://wa.me/919717788984',
