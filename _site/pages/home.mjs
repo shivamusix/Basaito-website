@@ -22,7 +22,7 @@ export default {
       </div>
       <p class="note">Free, 30 minutes. You leave with the three changes we would make first.</p>
     </div>
-    <div class="hero-loop">${loop()}</div>
+    <div class="hero-loop">${loop({ live: true })}</div>
   </div>
 </section>
 

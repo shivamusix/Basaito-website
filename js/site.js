@@ -42,6 +42,25 @@
     box.addEventListener('pointerleave', function () { show(null); });
   });
 
+  // Moving Loops: a pause button beside each one, and no movement while it is off screen
+  document.querySelectorAll('.loop').forEach(function (art) {
+    var button = document.createElement('button');
+    var stopped = false, visible = true;
+    function update() {
+      art.classList.toggle('paused', stopped || !visible);
+      button.setAttribute('aria-label', stopped ? 'Play the animation' : 'Pause the animation');
+      button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (stopped ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z') + '"/></svg>';
+    }
+    button.type = 'button';
+    button.className = 'loop-pause';
+    button.addEventListener('click', function () { stopped = !stopped; update(); });
+    art.after(button);
+    update();
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting; update(); }).observe(art);
+    }
+  });
+
   // Dollars or rupees on the budget table
   document.querySelectorAll('.levels').forEach(function (box) {
     box.querySelectorAll('[data-set]').forEach(function (btn) {
