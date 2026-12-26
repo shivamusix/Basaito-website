@@ -97,20 +97,44 @@ p{color:var(--sage);text-wrap:pretty}
 /* The Loop */
 .loop{overflow:visible}
 .ring{fill:none;stroke:var(--sand-line);stroke-dasharray:4 6}
-.arc-line{fill:none;stroke:var(--forest);stroke-width:2}
-.arc-tip{fill:var(--forest)}
-.arc circle{fill:var(--white);stroke:var(--sand-line);transition:fill .25s,stroke .25s}
+.arc-line{fill:none;stroke:var(--light-sage);stroke-width:2}
+.arc-tip{fill:var(--light-sage)}
+.arc .node{fill:var(--white);stroke:var(--sand-line);transition:fill .25s,stroke .25s}
 .arc text{fill:var(--sage);font:400 10.5px var(--body);text-anchor:middle;pointer-events:none;transition:fill .25s}
 .arc .arc-name{fill:var(--forest);font:700 16px var(--display)}
-.arc.on circle{fill:var(--forest);stroke:var(--forest)}
+.arc.on .node{fill:var(--forest);stroke:var(--forest)}
 .arc.on text{fill:var(--cream)}
 .loop-center{fill:var(--forest);font:700 17px var(--display);text-anchor:middle}
 .forest .ring{stroke:var(--deep-moss)}
-.forest .arc-line{stroke:var(--light-sage)}
-.forest .arc-tip{fill:var(--light-sage)}
-.forest .arc.on circle{fill:var(--light-sage);stroke:var(--light-sage)}
+.forest .arc.on .node{fill:var(--light-sage);stroke:var(--light-sage)}
 .forest .arc.on text{fill:var(--forest)}
 .forest .loop-center{fill:var(--cream)}
+.comet{transform-origin:200px 200px;animation:lap 9s linear infinite}
+.comet{fill:var(--forest)}
+.forest .comet{fill:var(--cream)}
+.ring{transform-origin:200px 200px;animation:lap 90s linear infinite reverse}
+@keyframes lap{from{transform:rotate(-120deg)}to{transform:rotate(240deg)}}
+/* Live Loop: every step takes a third of the nine-second lap. Negative delays start each step in its own third. */
+.live .arc{transform-box:fill-box;transform-origin:center;animation:step-pop 9s var(--ease) infinite}
+.live .node{animation:step-node 9s linear infinite}
+.live .arc text{animation:step-text 9s linear infinite}
+.live .arc .arc-name{animation-name:step-name}
+.ripple{fill:none;stroke:var(--forest);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:step-ripple 9s ease-out infinite}
+.loop-words text{fill:var(--forest);font:700 26px var(--display);letter-spacing:-.02em;text-anchor:middle;opacity:0;animation:step-word 9s var(--ease) infinite}
+.live [data-arc=convert],.live [data-arc=convert] *,.loop-words :nth-child(2){animation-delay:-6s!important}
+.live [data-arc=scale],.live [data-arc=scale] *,.loop-words :nth-child(3){animation-delay:-3s!important}
+@keyframes step-pop{0%,24%{transform:scale(1.06)}30%,93%{transform:none}100%{transform:scale(1.06)}}
+@keyframes step-node{0%,25%{fill:var(--forest);stroke:var(--forest)}30%,94%{fill:var(--white);stroke:var(--sand-line)}98%,100%{fill:var(--forest);stroke:var(--forest)}}
+@keyframes step-text{0%,25%{fill:var(--mist)}30%,94%{fill:var(--sage)}98%,100%{fill:var(--mist)}}
+@keyframes step-name{0%,25%{fill:var(--cream)}30%,94%{fill:var(--forest)}98%,100%{fill:var(--cream)}}
+@keyframes step-ripple{0%{opacity:.5;transform:none}16%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes step-word{0%,28%{opacity:1;transform:none}32%{opacity:0;transform:translateY(-12px)}33%,96%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+.paused *{animation-play-state:paused!important}
+.hero-loop,.loop-art{position:relative}
+.loop-pause{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--sage);cursor:pointer}
+.loop-pause:hover{color:var(--forest)}
+.forest .loop-pause{color:var(--mist)}
+.loop-pause svg{width:16px;height:16px;fill:currentColor}
 .loop-section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--gap);align-items:center}
 .loop-section .lead{margin-top:20px}
 .steps{margin-top:32px}
@@ -352,4 +376,11 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+  .loop,.loop *{animation:none!important}
+  .comet,.loop-pause{display:none}
+  .arc-line{stroke:var(--forest)}
+  .arc-tip{fill:var(--forest)}
+  .forest .arc-line{stroke:var(--light-sage)}
+  .forest .arc-tip{fill:var(--light-sage)}
+  .loop-words :nth-child(3){opacity:1}
 }

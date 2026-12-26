@@ -16,8 +16,10 @@ const links = (path) => menu.map(([href, label]) => {
 export const auditButton = (where, label = 'Get your growth audit', cls = '') =>
   `<a class="btn ${cls}" href="/contact" data-track="audit_click" data-where="${where}">${label}</a>`;
 
-/* The Basaito Loop: three points on a thin ring, clockwise, always Drive, Convert, Scale. */
-export function loop({ center = '', label = true } = {}) {
+/* The Basaito Loop: three points on a thin ring, clockwise, always Drive, Convert, Scale.
+   A light runs around the ring. With `live`, each step also lights up as it passes and the middle
+   shows what the step produces. */
+export function loop({ center = '', label = true, live = false } = {}) {
   const C = 200, R = 140, node = 50;
   const pt = (deg, r = R) => {
     const a = (deg * Math.PI) / 180;
@@ -32,11 +34,14 @@ export function loop({ center = '', label = true } = {}) {
   }).join('');
   const nodes = points.map(([name, at, one, two]) => {
     const [x, y] = pt(at).split(' ').map(Number);
-    return `<g class="arc" data-arc="${name.toLowerCase()}"><circle cx="${x}" cy="${y}" r="${node}"/><text class="arc-name" x="${x}" y="${y - 7}">${name}</text><text x="${x}" y="${y + 11}">${one}</text><text x="${x}" y="${y + 24}">${two}</text></g>`;
+    return `<g class="arc" data-arc="${name.toLowerCase()}">${live ? `<circle class="ripple" cx="${x}" cy="${y}" r="${node}"/>` : ''}<circle class="node" cx="${x}" cy="${y}" r="${node}"/><text class="arc-name" x="${x}" y="${y - 7}">${name}</text><text x="${x}" y="${y + 11}">${one}</text><text x="${x}" y="${y + 24}">${two}</text></g>`;
   }).join('');
+  const tail = `<path d="M${pt(-72)} A${R} ${R} 0 0 1 ${pt(0, R + 4)} L${pt(0, R - 4)} A${R} ${R} 0 0 0 ${pt(-72)} Z"/>`;
+  const comet = `<g class="comet">${tail}<circle cx="${C + R}" cy="${C}" r="7"/></g>`;
+  const words = live ? `<g class="loop-words">${['Attention', 'Customers', 'Revenue'].map((w) => `<text x="${C}" y="${C + 9}">${w}</text>`).join('')}</g>` : '';
   const mid = center ? `<text class="loop-center" x="${C}" y="${C - 4}">${center[0]}</text><text class="loop-center" x="${C}" y="${C + 18}">${center[1]}</text>` : '';
   const a11y = label ? 'role="img" aria-label="The Basaito Loop: Drive, then Convert, then Scale, then back to Drive"' : 'aria-hidden="true"';
-  return `<svg class="loop" viewBox="0 0 400 400" ${a11y}><circle class="ring" cx="${C}" cy="${C}" r="168"/>${lines}${nodes}${mid}</svg>`;
+  return `<svg class="loop${live ? ' live' : ''}" viewBox="0 0 400 400" ${a11y}><circle class="ring" cx="${C}" cy="${C}" r="168"/>${lines}${comet}${nodes}${words}${mid}</svg>`;
 }
 
 export const faq = (items, title = 'Questions people ask first') => `
